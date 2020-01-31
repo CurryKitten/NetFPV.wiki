@@ -4,21 +4,21 @@ There's two arguments we give the client program when we start it up, the ip add
 
 # Using a default host and port number, unless this is overridden by arguments
 
-remHost = '82.21.21.19'
-remPort = 6666
+`remHost = '82.21.21.19'`
+`remPort = 6666`
 
 It's quite likely you won't want to attach to that particular ip address... frankly, I can't remember who's it is either. So either stick in a different ip address and port number under that bit, or start the client up with explicit options, and you should see a little bit of initialisation about your joystick on the console output -
 
-$ python RC_Remote_client_UDP.py 192.168.1.120 6666
-Connecting to 192.168.1.120 on port 6666
-Joystick is initialised
-Number of joysticks: 1
-Joystick name: .PLAYSTATION(R)3 Controller.
-Num of axis: 4
+`$ python RC_Remote_client_UDP.py 192.168.1.120 6666`
+`Connecting to 192.168.1.120 on port 6666`
+`Joystick is initialised`
+`Number of joysticks: 1`
+`Joystick name: .PLAYSTATION(R)3 Controller.`
+`Num of axis: 4`
 
 You should then see a GUI display of your sticks, which should look like this -
 
-Client GUI
+![](https://github.com/CurryKitten/NetFPV/blob/master/Wiki/client-setup.png)
 
 Whilst I'd imagined that pygame would sort out the joystick stuff so that the first axis of movement in the left stick.. and so on was all the same, this turned out not to be true. In fact where you'd think a PS2 and a PS3 joystick would look the same, their axis turn out to be different, this is why listed on the screen what each of the stick axis are assigned to.
 
