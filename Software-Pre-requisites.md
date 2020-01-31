@@ -2,8 +2,10 @@ The main server and/or client code for NetFPV runs on Python, this was chosen as
 
 If you are using a Mac or a Linux machine, odds are you already have python installed, to check open up a shell and type
 
-$ python -V
+~~~~~~~~~~~~~~
+$ python -V  
 Python 2.6.1
+~~~~~~~~~~~~~~
 
 You guys are already in business, well done. You windows people will probably not have it installed, in which case visit the Python homepage to get it (that's for all OS's, not just Windows)
 
