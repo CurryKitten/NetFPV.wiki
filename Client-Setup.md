@@ -2,8 +2,7 @@ On the good news front, the client program should be very easy to configure and 
 
 There's two arguments we give the client program when we start it up, the ip address of the machine we want to connect to, and the port this is on. If you like these can be changed to defaults value in the source code by altering this section -
 
-# Using a default host and port number, unless this is overridden by arguments
-
+`# Using a default host and port number, unless this is overridden by arguments`
 `remHost = '82.21.21.19'`
 `remPort = 6666`
 
