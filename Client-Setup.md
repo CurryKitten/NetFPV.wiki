@@ -2,18 +2,22 @@ On the good news front, the client program should be very easy to configure and 
 
 There's two arguments we give the client program when we start it up, the ip address of the machine we want to connect to, and the port this is on. If you like these can be changed to defaults value in the source code by altering this section -
 
-`# Using a default host and port number, unless this is overridden by arguments`  
-`remHost = '82.21.21.19'`  
-`remPort = 6666`    
+~~~~~~~~~~~~~~
+# Using a default host and port number, unless this is overridden by arguments  
+remHost = '82.21.21.19'  
+remPort = 6666
+~~~~~~~~~~~~~~    
 
 It's quite likely you won't want to attach to that particular ip address... frankly, I can't remember who's it is either. So either stick in a different ip address and port number under that bit, or start the client up with explicit options, and you should see a little bit of initialisation about your joystick on the console output -
 
-`$ python RC_Remote_client_UDP.py 192.168.1.120 6666`  
-`Connecting to 192.168.1.120 on port 6666`  
-`Joystick is initialised`  
-`Number of joysticks: 1`  
-`Joystick name: .PLAYSTATION(R)3 Controller.`  
-`Num of axis: 4`  
+~~~~~~~~~~~~~~
+$ python RC_Remote_client_UDP.py 192.168.1.120 6666  
+Connecting to 192.168.1.120 on port 6666  
+Joystick is initialised  
+Number of joysticks: 1  
+Joystick name: .PLAYSTATION(R)3 Controller.  
+Num of axis: 4  
+~~~~~~~~~~~~~~
 
 You should then see a GUI display of your sticks, which should look like this -
 
