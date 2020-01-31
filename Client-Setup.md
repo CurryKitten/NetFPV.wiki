@@ -17,7 +17,7 @@ It's quite likely you won't want to attach to that particular ip address... fran
 
 You should then see a GUI display of your sticks, which should look like this -
 
-![](https://github.com/CurryKitten/NetFPV/blob/master/Wiki/client-setup.png)
+[[https://github.com/CurryKitten/NetFPV/blob/master/Wiki/client-setup.png]]
 
 Whilst I'd imagined that pygame would sort out the joystick stuff so that the first axis of movement in the left stick.. and so on was all the same, this turned out not to be true. In fact where you'd think a PS2 and a PS3 joystick would look the same, their axis turn out to be different, this is why listed on the screen what each of the stick axis are assigned to.
 
