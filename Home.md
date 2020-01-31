@@ -4,16 +4,16 @@ Welcome to the NetFPV Wiki page, which should hopefully give anyone enough ammo 
 
 So getting started... first off, there's are some software pre-requisites to install, which will differ depending on your client, or server role... but are almost the same so I'll lump them all together
 
-[Software Pre-requisites]
+[[Software Pre-requisites|Software-Pre-requisites]]
 
 Next up, I'll describe what needs to be done to setup your server, which includes the Arduino setup, and connections
 
-[Server Setup]
+[[Server Setup|Server-Setup]]
 
 ...and finally, the slightly easier client setup, of which there's barely anyone the software is downloaded.
 
-[Client Setup]
+[[Client Setup|Client-Setup]]
 
 But how do you get video working between the client and server ?
 
-[Video setup]
+[[Video setup|Video-Setup]]
