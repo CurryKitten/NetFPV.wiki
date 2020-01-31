@@ -1,6 +1,6 @@
 Right, there's a fair bit to go through here, and as my "lets just type everything out as I think about it" attempt of documenting it, bear with me, as it'll probably need a few rewrites.
 
-Installing the Arduino code
+**Installing the Arduino code**
 
 So obviously you need an Arduino board for this... if you haven't got one you are scupered, so go out and get one and then check back in later. I wrote the code based on the Arduino Leonardo board http://arduino.cc/en/Main/ArduinoBoardLeonardo this was based on me asking a friend (who knew about these things) what I should buy. However, I don't believe I'm doing anything that shouldn't work on another board - certainly the very popular Arduino Uno shouldn't have an issue.
 
@@ -12,6 +12,7 @@ To run on a different TX module, it's necessary to know something about how the 
 
 If you do need to make changes and you know what they are, then the first bit of code to attack is here
 
+~~~~~~~~~~
 #define channumber 8         // How many channels we'll work on, though some parts are...
 int channel[channumber+1];   // This array hold the PPM usec values 0 is the sync pulse
 int ch[5];                   // This array is used to read the percentage values of ea...
@@ -23,6 +24,7 @@ int endpack=0;               // ..and this for the end of the serial read
 int lastFrame=0;
 int curMillis=0;
 int i;
+~~~~~~~~~~
 
 As the comments suggest, the PPMOut value denote the pin on your Arduino board you are sending the PPM signal on. I can't remember why i picked 9, so feel free to change as this suits you.
 
@@ -30,6 +32,7 @@ More relavent to people on different radio systems is the pulsegap. The pulsegap
 
 Although the frameLength is also listed as a variable that suggests how long in milliseconds the frame length of the entire PPM packet would be, it's actually left over code (oops) from a non-interrupt driven version which was less accurate. So if your frame length is different then you'll need to change the value of how often the timer interrupt is called. Which happens in the following section of code -
 
+~~~~~~~~~~
 // UseTimer1 to setup an ISR every 20ms
   cli();          // disable global interrupts
   TCCR1A = 0;     // set entire TCCR1A register to 0
@@ -46,6 +49,7 @@ Although the frameLength is also listed as a variable that suggests how long in 
   TIMSK1 |= (1 << OCIE1A);
   // enable global interrupts:
   sei();
+~~~~~~~~~~
 
 The basic maths behind this is as follows: timer1 is a 16Mhz time, and so that amounts to 16,000,000 cycles per second
 
@@ -80,7 +84,7 @@ digitalWrite(PPMout, HIGH);
 
 If you need to reverse the LOW/HIGH pulses, just literally change the LOWs to HIGHs in the above section of code, and the HIGHs to LOWs.
 
-Connecting up your hardware
+**Connecting up your hardware**
 
 Currently, we've only tested this using the Arduino board connected to a separate RC transmitter module. However, there's no reason making up a cable to your trainer port won't work - and will of course give you the ability to take over your model, should your guest go AWOL with it.
 
@@ -90,10 +94,11 @@ A quick word about power. I suggest you power your Arduino independently of your
 
 All else that's needed from the Arduino is the USB connection between itself and your computer... but you probably already had that plugged in.
 
-Configuring the server code
+**Configuring the server code**
 
 Did you write down the serial port that your Arduino decided it was on, because this is the point where you need it. Take a look at this segment from RC_Remote_server_UDP,py
 
+~~~~~~~~~~
 # The serial interface is going to change on a system to system basis, and may change on the same machine
 print "Available Serial Ports:"
 print serial.tools.list_ports.comports()
@@ -103,7 +108,9 @@ ser = serial.Serial('/dev/tty.usbmodemfd141', 9600)
 So amend the variable ser to the correct serial port.  The line above it we can treat as debug if you like.  The original idea was to let the user select a serial port form the list displayed, but this list_ports method turned out to be not cross-platform supported.  So for now, hardcode it.
 
 The only other code change that might be needed is here -
-Lets get a socket to listen on
+
+~~~~~~~~~~
+//Lets get a socket to listen on
 myHost = '192.168.1.100'
 myPort = 6666
 ~~~~~~~~~~~~
@@ -114,14 +121,17 @@ What you'll need to do is login to your router and define a port forwarding rule
 
 To add: Router port forwarding screen shot
 
-Starting the server
+**Starting the server**
 
 Start up the server on the command line with -
 
+~~~~~~~~~~
 $ python RC_Remote_serverUDP.py
+~~~~~~~~~~
+
 It should fire up and give you a screen like this
 
-Server GUI
+[[https://github.com/CurryKitten/NetFPV/blob/master/Wiki/server-setup.png]]
 
 ... and instantly I notice a typo in the second "Dual" sigh. Really the first thing you want is for your partner client to connect to you and start wiggling the sticks around - it'll give you a good idea if everything is working. At the point that looks ok, you can take a look at the few options you have.
 
