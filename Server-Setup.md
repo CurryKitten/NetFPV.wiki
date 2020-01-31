@@ -1,6 +1,6 @@
 Right, there's a fair bit to go through here, and as my "lets just type everything out as I think about it" attempt of documenting it, bear with me, as it'll probably need a few rewrites.
 
-**Installing the Arduino code**
+**Installing the Arduino code**  
 So obviously you need an Arduino board for this... if you haven't got one you are scupered, so go out and get one and then check back in later. I wrote the code based on the Arduino Leonardo board http://arduino.cc/en/Main/ArduinoBoardLeonardo this was based on me asking a friend (who knew about these things) what I should buy. However, I don't believe I'm doing anything that shouldn't work on another board - certainly the very popular Arduino Uno shouldn't have an issue.
 
 When you connect up your Arduino board and run the IDE, a new serial port should automagically appear. In Mac/Linux it'll be something along the lines of /dev/tty.usbmodemfd141, on a Windows machine something like COM8: Take a note of this as you'll need it for the Python server code.
@@ -83,7 +83,7 @@ digitalWrite(PPMout, HIGH);
 
 If you need to reverse the LOW/HIGH pulses, just literally change the LOWs to HIGHs in the above section of code, and the HIGHs to LOWs.
 
-**Connecting up your hardware**
+**Connecting up your hardware**  
 Currently, we've only tested this using the Arduino board connected to a separate RC transmitter module. However, there's no reason making up a cable to your trainer port won't work - and will of course give you the ability to take over your model, should your guest go AWOL with it.
 
 Between the Arduino board and the transmitter module we need 3 connections. One from one of the digital pins to PPM on the TX (we use 9 by default) A connection from GND between Arduino and TX, and 5V from Arduino to battery on the TX.
@@ -92,7 +92,7 @@ A quick word about power. I suggest you power your Arduino independently of your
 
 All else that's needed from the Arduino is the USB connection between itself and your computer... but you probably already had that plugged in.
 
-**Configuring the server code**
+**Configuring the server code**  
 Did you write down the serial port that your Arduino decided it was on, because this is the point where you need it. Take a look at this segment from RC_Remote_server_UDP,py
 
 ~~~~~~~~~~
@@ -118,7 +118,7 @@ What you'll need to do is login to your router and define a port forwarding rule
 
 To add: Router port forwarding screen shot
 
-**Starting the server**
+**Starting the server**  
 Start up the server on the command line with -
 
 ~~~~~~~~~~
